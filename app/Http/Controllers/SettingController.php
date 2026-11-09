@@ -41,10 +41,9 @@ class SettingController extends Controller
         ];
 
         $availableModels = [
-            'gemini-2.5-flash' => 'Gemini 2.5 Flash (Direkomendasikan — Cepat, Akurat & Hemat Kuota)',
-            'gemini-2.5-pro' => 'Gemini 2.5 Pro (Akurasi Tinggi untuk Dokumen Kompleks)',
-            'gemini-1.5-flash' => 'Gemini 1.5 Flash (Legacy Model)',
-            'gemini-1.5-pro' => 'Gemini 1.5 Pro (Legacy Model)',
+            'gemini-3.5-flash' => 'Gemini 3.5 Flash (Direkomendasikan — Cepat, Akurat & Stabil)',
+            'gemini-3.8-flash' => 'Gemini 3.8 Flash (Model Generasi Terbaru)',
+            'gemini-3.5-flash-lite' => 'Gemini 3.5 Flash Lite (Paling Ringan & Cepat)',
         ];
 
         return view('settings.index', compact('settings', 'systemInfo', 'availableModels'));
