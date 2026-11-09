@@ -228,6 +228,73 @@ class EvaluationTest extends TestCase
     }
 
     /**
+     * Uji pemanggilan analisis AI melalui metode HTTP GET (redirect pasca-upload).
+     */
+    public function test_instructor_can_trigger_analyze_via_get_request(): void
+    {
+        config(['laprak.gemini.api_key' => 'AIzaSyTestingMockKeyValid']);
+
+        $dosen = User::create([
+            'name' => 'Dosen GET Analyze',
+            'email' => 'dosen.get@test.com',
+            'password' => '123',
+            'role' => User::ROLE_DOSEN,
+        ]);
+
+        Storage::disk('local')->put('reports/sample_get.pdf', '%PDF-1.4 mock pdf content');
+
+        $report = Report::create([
+            'user_id' => $dosen->id,
+            'original_name' => 'laporan_get.pdf',
+            'stored_path' => 'reports/sample_get.pdf',
+            'student_name' => 'Siti Nurhaliza',
+            'nim' => '2023001',
+            'course' => 'Pemrograman Web',
+            'topic' => 'Laravel REST API',
+            'page_count' => 5,
+            'status' => Report::STATUS_PENDING,
+        ]);
+
+        $mockJsonResult = json_encode([
+            'student_name' => 'Siti Nurhaliza',
+            'nim' => '2023001',
+            'course' => 'Pemrograman Web',
+            'topic' => 'Laravel REST API',
+            'page_count' => 5,
+            'criteria' => [
+                ['key' => 'kelengkapan', 'name' => 'Kelengkapan Komponen', 'score' => 5, 'findings' => 'Lengkap', 'evidence' => []],
+                ['key' => 'kualitas', 'name' => 'Kualitas Penulisan', 'score' => 5, 'findings' => 'Bagus', 'evidence' => []],
+                ['key' => 'refleksi', 'name' => 'Ulasan/Refleksi', 'score' => 5, 'findings' => 'Refleksi mendalam', 'evidence' => []],
+                ['key' => 'kerapian', 'name' => 'Kerapian Penulisan', 'score' => 5, 'findings' => 'Rapi sekali', 'evidence' => []],
+            ],
+            'recommendations' => ['high' => [], 'medium' => [], 'low' => []],
+            'conclusion' => 'Laporan sangat baik.',
+            'limitations' => [],
+        ]);
+
+        Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::response([
+                'candidates' => [
+                    ['content' => ['parts' => [['text' => $mockJsonResult]]]],
+                ],
+            ], 200),
+        ]);
+
+        $response = $this->actingAs($dosen)->get("/reports/{$report->id}/analyze");
+
+        $response->assertRedirect("/reports/{$report->id}");
+        $this->assertDatabaseHas('reports', [
+            'id' => $report->id,
+            'status' => Report::STATUS_COMPLETED,
+        ]);
+        $this->assertDatabaseHas('evaluations', [
+            'report_id' => $report->id,
+            'final_score' => 100.0,
+            'category' => 'Sangat Baik',
+        ]);
+    }
+
+    /**
      * Uji proteksi otorisasi: Dosen lain tidak dapat melihat hasil evaluasi laporan dosen lain.
      */
     public function test_unauthorized_user_cannot_view_other_users_evaluation(): void

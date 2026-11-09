@@ -41,7 +41,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports/upload', [ReportController::class, 'create'])->name('reports.create');
     Route::post('/reports/upload', [ReportController::class, 'store'])->name('reports.store');
     Route::get('/reports/{report}', [EvaluationController::class, 'show'])->name('reports.show');
-    Route::post('/reports/{report}/analyze', [EvaluationController::class, 'analyze'])->name('evaluations.analyze');
+    Route::match(['get', 'post'], '/reports/{report}/analyze', [EvaluationController::class, 'analyze'])->name('evaluations.analyze');
     Route::get('/reports/{report}/download', [ReportController::class, 'download'])->name('reports.download');
     Route::get('/reports/{report}/export-pdf', [EvaluationController::class, 'exportPdf'])->name('evaluations.export');
     Route::delete('/reports/{report}', [ReportController::class, 'destroy'])->name('reports.destroy');
