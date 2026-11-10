@@ -47,6 +47,9 @@ else
     # Jalankan migrasi dan seeder
     php artisan migrate --force --seed >/dev/null 2>&1
 
+    # Sinkronisasi berkas laporan PDF yang tersimpan di storage ke database
+    php artisan laprak:sync-reports >/dev/null 2>&1
+
     echo " [OK] Server MySQL berhasil dijalankan."
 fi
 

@@ -354,3 +354,8 @@ Sebelum melakukan deployment ke server produksi:
 ## 📄 Lisensi
 
 Aplikasi ini dilisensikan di bawah lisensi institusi dan ditujukan untuk peningkatan mutu kegiatan praktikum akademik.
+
+mysql -u root --socket=/tmp/laprak_mysql.sock -D laprak_checker
+
+cd laprak-checker
+./start.sh
