@@ -17,10 +17,16 @@ if mysqladmin -u root --socket=/tmp/laprak_mysql.sock ping >/dev/null 2>&1; then
 else
     echo " [*] Menyiapkan dan menyalakan Server MySQL port 3307..."
 
-    # Inisialisasi datadir jika belum tersedia
+    # Inisialisasi atau pulihkan datadir dari backup permanen di home
     if [ ! -d "/tmp/laprak_mysql_data" ]; then
-        echo " [*] Menginisialisasi basis data MySQL di /tmp/laprak_mysql_data..."
-        /usr/sbin/mysqld --no-defaults --initialize-insecure --datadir=/tmp/laprak_mysql_data >/dev/null 2>&1
+        if [ -d "$HOME/.laprak_mysql_data" ] && [ "$(ls -A "$HOME/.laprak_mysql_data" 2>/dev/null)" ]; then
+            echo " [*] Memulihkan basis data dari penyimpanan permanen $HOME/.laprak_mysql_data..."
+            mkdir -p /tmp/laprak_mysql_data
+            cp -r "$HOME/.laprak_mysql_data"/* /tmp/laprak_mysql_data/
+        else
+            echo " [*] Menginisialisasi basis data MySQL di /tmp/laprak_mysql_data..."
+            /usr/sbin/mysqld --no-defaults --initialize-insecure --datadir=/tmp/laprak_mysql_data >/dev/null 2>&1
+        fi
     fi
 
     # Jalankan daemon MySQL di background
@@ -60,3 +66,10 @@ echo " Tekan Ctrl+C untuk menghentikan server."
 echo "========================================================"
 
 php artisan serve --port=8000
+
+# Sinkronkan backup data ke home directory saat server dihentikan (Ctrl+C)
+echo ""
+echo " [*] Menyinkronkan cadangan basis data ke $HOME/.laprak_mysql_data..."
+mkdir -p "$HOME/.laprak_mysql_data"
+cp -r /tmp/laprak_mysql_data/* "$HOME/.laprak_mysql_data/" 2>/dev/null
+echo " [OK] Basis data berhasil dicadangkan secara permanen."
