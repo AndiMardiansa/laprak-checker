@@ -68,7 +68,12 @@ class SettingController extends Controller
             $envUpdates['GEMINI_API_KEY'] = $validated['gemini_api_key'];
         }
 
-        $this->updateEnvFile($envUpdates);
+        if (! $this->updateEnvFile($envUpdates)) {
+            return redirect()->route('settings.index')
+                ->withErrors([
+                    'env' => 'Berkas .env tidak tersedia atau bersifat read-only pada lingkungan serverless. Perbarui variabel konfigurasi melalui dashboard hosting (misalnya Vercel Environment Variables).',
+                ]);
+        }
 
         ActivityLog::record(
             auth()->id(),
@@ -102,15 +107,19 @@ class SettingController extends Controller
      *
      * @param array<string, string> $values
      */
-    protected function updateEnvFile(array $values): void
+    protected function updateEnvFile(array $values): bool
     {
+        if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || getenv('VERCEL')) {
+            return false;
+        }
+
         if (app()->environment('testing')) {
-            return;
+            return true;
         }
 
         $envPath = base_path('.env');
-        if (!File::exists($envPath)) {
-            return;
+        if (! File::exists($envPath) || ! is_writable($envPath)) {
+            return false;
         }
 
         $envContent = File::get($envPath);
@@ -129,5 +138,7 @@ class SettingController extends Controller
         }
 
         File::put($envPath, $envContent);
+
+        return true;
     }
 }
