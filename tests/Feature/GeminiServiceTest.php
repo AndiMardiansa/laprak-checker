@@ -207,4 +207,36 @@ class GeminiServiceTest extends TestCase
             @unlink($tmpPdf);
         }
     }
+
+    /**
+     * Uji penanganan error HTTP status 503 (High Demand) dari Gemini.
+     */
+    public function test_gemini_service_handles_503_high_demand_error_gracefully(): void
+    {
+        Config::set('laprak.gemini.api_key', 'test_gemini_key');
+        Config::set('laprak.gemini.max_retries', 1);
+
+        Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::response([
+                'error' => [
+                    'code' => 503,
+                    'message' => 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.',
+                ],
+            ], 503),
+        ]);
+
+        $tmpPdf = tempnam(sys_get_temp_dir(), 'test_pdf_503_');
+        file_put_contents($tmpPdf, "%PDF-1.4 Mock dummy pdf content");
+
+        $service = new GeminiService();
+
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Server Google Gemini sedang mengalami beban trafik tinggi (Error 503: High Demand)');
+
+        try {
+            $service->evaluatePdf($tmpPdf);
+        } finally {
+            @unlink($tmpPdf);
+        }
+    }
 }

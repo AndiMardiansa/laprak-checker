@@ -48,6 +48,7 @@ class UploadReportRequest extends FormRequest
         return [
             'report_file.required' => 'Silakan pilih berkas PDF laporan praktikum yang ingin diunggah.',
             'report_file.file' => 'Berkas yang diunggah harus berupa file yang valid.',
+            'report_file.uploaded' => "Berkas PDF gagal diunggah ke server. Pastikan ukuran berkas tidak melebihi {$maxMb} MB.",
             'report_file.mimes' => 'Format file yang diterima hanya dokumen PDF (.pdf).',
             'report_file.mimetypes' => 'MIME type file harus berupa application/pdf.',
             'report_file.max' => "Ukuran berkas PDF tidak boleh melebihi batas {$maxMb} MB.",

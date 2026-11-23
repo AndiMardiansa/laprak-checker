@@ -89,27 +89,48 @@ class GeminiService
             ],
         ];
 
-        // 4. Kirim HTTP Request dengan proteksi Timeout dan Retry terbatas
-        try {
-            $response = Http::timeout($this->timeout)
-                ->retry($this->maxRetries, $this->retryDelayMs, function ($exception, $request) {
-                    Log::warning('Percobaan ulang request ke Gemini API karena error sementara: '.$exception->getMessage());
-                    return true;
-                }, throw: false)
-                ->withHeaders([
-                    'Content-Type' => 'application/json',
-                ])
-                ->post($endpoint, $payload);
-        } catch (Exception $e) {
-            Log::error('Koneksi HTTP ke Google Gemini API gagal: '.$e->getMessage());
-            throw new Exception('Gagal menghubungi Google Gemini API: '.$e->getMessage());
-        }
+        // 4. Kirim HTTP Request dengan proteksi Timeout dan Retry untuk 429/503/network
+        $attempt = 0;
+        $response = null;
+
+        do {
+            $attempt++;
+            try {
+                $response = Http::timeout($this->timeout)
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->post($endpoint, $payload);
+            } catch (Exception $e) {
+                Log::warning("Percobaan ke-{$attempt} koneksi HTTP ke Gemini API gagal: ".$e->getMessage());
+                if ($attempt >= $this->maxRetries) {
+                    throw new Exception('Gagal menghubungi Google Gemini API: '.$e->getMessage());
+                }
+                usleep($this->retryDelayMs * 1000);
+                continue;
+            }
+
+            if ($response->successful()) {
+                break;
+            }
+
+            $status = $response->status();
+            // Retry otomatis untuk HTTP 503 (High Demand) dan 429 (Rate Limit) jika masih ada jatah retry
+            if (in_array($status, [429, 503], true) && $attempt < $this->maxRetries) {
+                $delayMs = $this->retryDelayMs * $attempt;
+                Log::warning("Gemini API mengembalikan status {$status}. Percobaan ke-{$attempt} gagal. Mencoba ulang dalam {$delayMs}ms...");
+                usleep($delayMs * 1000);
+                continue;
+            }
+
+            break;
+        } while ($attempt < $this->maxRetries);
 
         // 5. Validasi status kode respons HTTP
-        if (! $response->successful()) {
-            $status = $response->status();
-            $body = $response->json();
-            $errorMessage = $body['error']['message'] ?? $response->body();
+        if (! $response || ! $response->successful()) {
+            $status = $response ? $response->status() : 500;
+            $body = $response ? $response->json() : [];
+            $errorMessage = $body['error']['message'] ?? ($response ? $response->body() : 'Tidak ada respons dari server.');
 
             // Hindari pencatatan API Key ke log
             Log::error("Gemini API Error [HTTP {$status}]: {$errorMessage}");
@@ -120,6 +141,8 @@ class GeminiService
                 throw new Exception("Autentikasi Gemini API Key tidak valid atau kuota ditolak: {$errorMessage}");
             } elseif ($status === 429) {
                 throw new Exception('Batas kuota Gemini API tercapai (Rate Limit 429). Silakan coba beberapa saat lagi.');
+            } elseif ($status === 503) {
+                throw new Exception("Server Google Gemini sedang mengalami beban trafik tinggi (Error 503: High Demand) untuk model {$this->model}. Lonjakan ini bersifat sementara pada server Google. Silakan klik 'Mulai Evaluasi AI' kembali dalam 10-30 detik atau coba pilih model lain pada menu Pengaturan.");
             }
 
             throw new Exception("Google Gemini API mengembalikan kode error [{$status}]: {$errorMessage}");
