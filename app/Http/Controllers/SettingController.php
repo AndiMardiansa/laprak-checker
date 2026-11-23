@@ -41,9 +41,9 @@ class SettingController extends Controller
         ];
 
         $availableModels = [
-            'gemini-3.5-flash' => 'Gemini 3.5 Flash (Direkomendasikan — Cepat, Akurat & Stabil)',
+            'gemini-3.5-flash-lite' => 'Gemini 3.5 Flash Lite (Direkomendasikan — Paling Ringan, Cepat ~7 Detik & Bebas Antrean)',
+            'gemini-3.5-flash' => 'Gemini 3.5 Flash (Standar — Sedang Sering Antre/Overload di Server Google)',
             'gemini-3.8-flash' => 'Gemini 3.8 Flash (Model Generasi Terbaru)',
-            'gemini-3.5-flash-lite' => 'Gemini 3.5 Flash Lite (Paling Ringan & Cepat)',
         ];
 
         return view('settings.index', compact('settings', 'systemInfo', 'availableModels'));

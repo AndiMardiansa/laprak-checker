@@ -23,10 +23,10 @@ return [
     // Konfigurasi Google Gemini AI
     'gemini' => [
         'api_key' => env('GEMINI_API_KEY', ''),
-        'model' => env('GEMINI_MODEL', 'gemini-3.5-flash'),
+        'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
         'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta'),
-        'timeout_seconds' => (int) env('GEMINI_TIMEOUT', 120),
-        'max_retries' => (int) env('GEMINI_MAX_RETRIES', 3),
+        'timeout_seconds' => (int) env('GEMINI_TIMEOUT', 60),
+        'max_retries' => (int) env('GEMINI_MAX_RETRIES', 2),
         'retry_delay_ms' => (int) env('GEMINI_RETRY_DELAY_MS', 1500),
     ],
 
