@@ -25,11 +25,7 @@
         <div class="bg-white py-8 px-6 shadow-sm border border-slate-200/80 rounded-2xl sm:px-10" x-data="{
             email: '{{ old('email', '') }}',
             password: '',
-            showPass: false,
-            fillCredentials(e, p) {
-                this.email = e;
-                this.password = p;
-            }
+            showPass: false
         }">
             <!-- Session Status / Notification -->
             @if (session('status'))
@@ -115,9 +111,6 @@
                             Ingat sesi saya
                         </label>
                     </div>
-                    <span class="text-xs text-slate-500">
-                        Default password: <code class="bg-slate-100 px-1 py-0.5 rounded text-indigo-600 font-mono">password</code>
-                    </span>
                 </div>
 
                 <!-- Submit Button -->
@@ -128,30 +121,6 @@
                     </button>
                 </div>
             </form>
-
-            <!-- Quick Demo Login Switcher -->
-            <div class="mt-6 pt-6 border-t border-slate-200">
-                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider text-center mb-3">
-                    Pilih Cepat Akun Demo (Klik untuk Isi):
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <button type="button" @click="fillCredentials('admin@laprak.test', 'password')"
-                        class="flex flex-col items-center p-2 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition text-center group">
-                        <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-600">Admin</span>
-                        <span class="text-[10px] text-slate-500">Kelola Sistem</span>
-                    </button>
-                    <button type="button" @click="fillCredentials('dosen@laprak.test', 'password')"
-                        class="flex flex-col items-center p-2 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition text-center group">
-                        <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-600">Dosen</span>
-                        <span class="text-[10px] text-slate-500">Pengampu</span>
-                    </button>
-                    <button type="button" @click="fillCredentials('asisten@laprak.test', 'password')"
-                        class="flex flex-col items-center p-2 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition text-center group">
-                        <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-600">Asisten</span>
-                        <span class="text-[10px] text-slate-500">Praktikum</span>
-                    </button>
-                </div>
-            </div>
         </div>
 
         <!-- Footer Notice -->
