@@ -44,7 +44,10 @@
                                 Nama Lengkap
                             </label>
                             <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}" required
-                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition">
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border {{ $errors->has('name') ? 'border-rose-400' : 'border-slate-300' }} rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition">
+                            @error('name')
+                                <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div>
@@ -52,7 +55,10 @@
                                 Alamat Email
                             </label>
                             <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}" required
-                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition">
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border {{ $errors->has('email') ? 'border-rose-400' : 'border-slate-300' }} rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition">
+                            @error('email')
+                                <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div class="pt-2 flex justify-end">
@@ -78,7 +84,10 @@
                                 Kata Sandi Saat Ini
                             </label>
                             <input type="password" id="current_password" name="current_password" required
-                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition">
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border {{ $errors->has('current_password') ? 'border-rose-400' : 'border-slate-300' }} rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition">
+                            @error('current_password')
+                                <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div>
@@ -86,8 +95,11 @@
                                 Kata Sandi Baru
                             </label>
                             <input type="password" id="password" name="password" required
-                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border {{ $errors->has('password') ? 'border-rose-400' : 'border-slate-300' }} rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition"
                                 placeholder="Minimal 8 karakter">
+                            @error('password')
+                                <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div>
@@ -95,7 +107,7 @@
                                 Konfirmasi Kata Sandi Baru
                             </label>
                             <input type="password" id="password_confirmation" name="password_confirmation" required
-                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition">
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border {{ $errors->has('password_confirmation') ? 'border-rose-400' : 'border-slate-300' }} rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition">
                         </div>
 
                         <div class="pt-2 flex justify-end">

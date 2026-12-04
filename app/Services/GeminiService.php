@@ -203,20 +203,24 @@ STANDAR RUBRIK PENILAIAN RESMI (0 - 5):
 ========================================
 
 1. KELENGKAPAN KOMPONEN (key: "kelengkapan", name: "Kelengkapan Komponen")
-- Komponen utama yang WAJIB diperiksa:
-  a. Pre Test (soal dan jawaban awal sebelum praktikum)
+- Komponen utama yang diperiksa:
+  a. Pre Test (wajib: soal dan jawaban awal sebelum praktikum)
   b. Hasil Praktikum yang memuat subbagian:
-     - Alat dan Bahan
-     - Langkah Kerja
-     - Implementasi / Dokumentasi kode dan screenshot program
-     - Analisis Hasil
-  c. Post Test (soal dan evaluasi akhir)
+     - Alat dan Bahan (OPSIONAL — ada atau tidak ada tidak memengaruhi skor)
+     - Langkah Kerja (OPSIONAL — ada atau tidak ada tidak memengaruhi skor)
+     - Implementasi / Dokumentasi kode dan screenshot program (wajib)
+     - Analisis Hasil (wajib)
+  c. Post Test (wajib: soal dan evaluasi akhir)
+- Aturan Khusus Komponen Opsional:
+  - Subbagian "Alat dan Bahan" dan "Langkah Kerja" bersifat OPSIONAL karena tidak semua modul praktikum mewajibkannya.
+  - Jika laporan TIDAK mencantumkan Alat dan Bahan dan/atau Langkah Kerja, JANGAN kurangi skor kelengkapan. Laporan tetap berhak mendapat skor 5 selama seluruh komponen wajib (Pre Test, Implementasi/Dokumentasi, Analisis Hasil, dan Post Test) lengkap.
+  - Jika laporan mencantumkan Alat dan Bahan dan/atau Langkah Kerja, nilai tetap dapat diberikan skor 5 seperti biasa.
 - Panduan Skor:
-  5 = Semua komponen (Pre Test, Hasil Praktikum: Alat/Bahan/Langkah/Implementasi/Analisis, dan Post Test) dicantumkan lengkap.
-  4 = Hampir semua komponen dicantumkan, terdapat sedikit kekurangan kecil.
-  3 = Ada bagian yang kurang lengkap.
-  2 = Ada satu bagian penting yang hilang atau sangat tidak lengkap.
-  1 = Banyak bagian tidak dicantumkan.
+  5 = Semua komponen wajib (Pre Test, Hasil Praktikum: Implementasi/Dokumentasi & Analisis Hasil, dan Post Test) dicantumkan lengkap (baik dengan maupun tanpa Alat dan Bahan / Langkah Kerja).
+  4 = Hampir semua komponen wajib dicantumkan, terdapat sedikit kekurangan kecil.
+  3 = Ada bagian wajib yang kurang lengkap.
+  2 = Ada satu bagian wajib penting yang hilang atau sangat tidak lengkap.
+  1 = Banyak bagian wajib tidak dicantumkan.
   0 = Laporan tidak memenuhi struktur minimum.
 
 2. KUALITAS PENULISAN HASIL PRAKTIKUM (key: "kualitas", name: "Kualitas Penulisan Hasil Praktikum")

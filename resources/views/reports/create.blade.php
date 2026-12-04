@@ -58,8 +58,8 @@
         }
     }">
         <!-- Header Info Card -->
-        <div class="bg-indigo-900 rounded-3xl p-6 sm:p-8 text-white shadow-md shadow-indigo-950/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div class="max-w-xl">
+        <div class="bg-indigo-900 rounded-3xl p-5 sm:p-8 text-white shadow-md shadow-indigo-950/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
+            <div class="max-w-xl min-w-0">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 mb-2">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -79,7 +79,7 @@
         </div>
 
         <!-- Form Upload Card -->
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-10">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-10">
             <form action="{{ route('reports.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6" x-data="{ submitting: false }" @submit="submitting = true">
                 @csrf
 
@@ -188,12 +188,12 @@
                 </div>
 
                 <!-- Submit Button -->
-                <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-100">
-                    <a href="{{ route('dashboard') }}" class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+                <div class="pt-4 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 border-t border-slate-100">
+                    <a href="{{ route('dashboard') }}" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
                         Batal
                     </a>
                     <button type="submit" :disabled="!file || submitting"
-                        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-md shadow-indigo-600/20 transition">
+                        class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-md shadow-indigo-600/20 transition">
                         <svg x-show="submitting" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" style="display: none;">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
@@ -216,7 +216,7 @@
                         <span>Kelengkapan Komponen (Maks: 5)</span>
                     </div>
                     <p class="text-slate-600 text-[11px] leading-relaxed">
-                        Memeriksa ketersediaan Pre Test, Hasil Praktikum (Alat & Bahan, Langkah Kerja, Implementasi/Screenshot, Analisis), dan Post Test.
+                        Memeriksa ketersediaan Pre Test, Hasil Praktikum (Implementasi/Screenshot, Analisis; Alat & Bahan serta Langkah Kerja bersifat opsional), dan Post Test.
                     </p>
                 </div>
 

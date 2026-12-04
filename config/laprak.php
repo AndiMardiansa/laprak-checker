@@ -36,7 +36,7 @@ return [
             'key' => 'kelengkapan',
             'name' => 'Kelengkapan Komponen',
             'max_score' => 5,
-            'description' => 'Memeriksa Pre Test, Hasil Praktikum (Alat & Bahan, Langkah Kerja, Implementasi/Dokumentasi, Analisis Hasil), dan Post Test.',
+            'description' => 'Memeriksa Pre Test, Hasil Praktikum (Implementasi/Dokumentasi, Analisis Hasil; Alat & Bahan serta Langkah Kerja bersifat opsional), dan Post Test.',
         ],
         'kualitas' => [
             'key' => 'kualitas',

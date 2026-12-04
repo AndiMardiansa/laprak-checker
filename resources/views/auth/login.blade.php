@@ -107,7 +107,7 @@
                 </div>
 
                 <!-- Remember Me -->
-                <div class="flex items-center justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center">
                         <input id="remember" name="remember" type="checkbox" value="1"
                             class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-slate-300 rounded">
@@ -134,7 +134,7 @@
                 <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider text-center mb-3">
                     Pilih Cepat Akun Demo (Klik untuk Isi):
                 </p>
-                <div class="grid grid-cols-3 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <button type="button" @click="fillCredentials('admin@laprak.test', 'password')"
                         class="flex flex-col items-center p-2 rounded-lg border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition text-center group">
                         <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-600">Admin</span>

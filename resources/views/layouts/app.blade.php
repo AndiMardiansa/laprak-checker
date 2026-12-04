@@ -20,7 +20,7 @@
     <!-- Scripts & Styles via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="h-full text-slate-800 antialiased selection:bg-indigo-500 selection:text-white" x-data="{ mobileSidebarOpen: false }">
+<body class="h-full text-slate-800 antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden" x-data="{ mobileSidebarOpen: false }">
     <div class="min-h-full flex">
         <!-- Desktop Sidebar -->
         <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white border-r border-slate-200 z-30">
@@ -136,14 +136,31 @@
                         </svg>
                     </button>
                 </div>
-                <div class="flex-1 overflow-y-auto px-4 py-5 space-y-1">
-                    <a href="{{ route('dashboard') }}" class="block px-3 py-2 rounded-xl text-sm font-semibold {{ request()->routeIs('dashboard') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600' }}">Dashboard</a>
-                    <a href="{{ Route::has('reports.create') ? route('reports.create') : '#' }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-600">Unggah PDF</a>
-                    <a href="{{ Route::has('history.index') ? route('history.index') : (Route::has('reports.index') ? route('reports.index') : '#') }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-600">Riwayat</a>
-                    @if(auth()->user()->isAdmin())
-                        <a href="{{ Route::has('users.index') ? route('users.index') : '#' }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-600">Kelola Pengguna</a>
-                        <a href="{{ Route::has('settings.index') ? route('settings.index') : '#' }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-600">Pengaturan</a>
-                    @endif
+                <div class="flex-1 flex flex-col justify-between overflow-y-auto px-4 py-5">
+                    <div class="space-y-1">
+                        <a href="{{ route('dashboard') }}" class="block px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->routeIs('dashboard') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50' }}">Dashboard</a>
+                        <a href="{{ Route::has('reports.create') ? route('reports.create') : '#' }}" class="block px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->routeIs('reports.create') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50' }}">Unggah PDF</a>
+                        <a href="{{ Route::has('history.index') ? route('history.index') : (Route::has('reports.index') ? route('reports.index') : '#') }}" class="block px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->routeIs('history.*') || request()->routeIs('reports.index') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50' }}">Riwayat Pemeriksaan</a>
+                        @if(auth()->user()->isAdmin())
+                            <div class="pt-3 px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Administrasi</div>
+                            <a href="{{ Route::has('users.index') ? route('users.index') : '#' }}" class="block px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->routeIs('users.*') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50' }}">Kelola Pengguna</a>
+                            <a href="{{ Route::has('settings.index') ? route('settings.index') : '#' }}" class="block px-3 py-2.5 rounded-xl text-sm font-semibold {{ request()->routeIs('settings.*') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50' }}">Pengaturan</a>
+                        @endif
+                    </div>
+
+                    <div class="pt-4 mt-4 border-t border-slate-100 space-y-2">
+                        <a href="{{ route('profile.edit') }}" class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200/60 hover:border-indigo-200 transition">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-xs shrink-0">
+                                    {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-slate-900 truncate">{{ auth()->user()->name }}</div>
+                                    <div class="text-[10px] text-slate-500 truncate">{{ auth()->user()->role_label }} &bull; Edit Profil</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -152,28 +169,29 @@
         <div class="lg:pl-64 flex flex-col flex-1 min-w-0">
             <!-- Topbar Header -->
             <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-                <div class="h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                <div class="h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
                     <!-- Left: Mobile Menu Trigger & Breadcrumbs -->
-                    <div class="flex items-center gap-3">
-                        <button type="button" @click="mobileSidebarOpen = true" class="lg:hidden p-2 text-slate-500 hover:text-slate-700 rounded-lg hover:bg-slate-100">
+                    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        <button type="button" @click="mobileSidebarOpen = true" class="lg:hidden p-2 -ml-1 text-slate-500 hover:text-slate-700 rounded-lg hover:bg-slate-100 shrink-0">
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
                         </button>
-                        <div>
-                            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">{{ $title ?? 'Dashboard' }}</h1>
-                            <p class="hidden sm:block text-xs text-slate-500">{{ $subtitle ?? 'Sistem Evaluasi Otomatis Laporan Praktikum' }}</p>
+                        <div class="min-w-0">
+                            <h1 class="text-sm sm:text-lg font-bold text-slate-900 tracking-tight truncate">{{ $title ?? 'Dashboard' }}</h1>
+                            <p class="hidden sm:block text-xs text-slate-500 truncate">{{ $subtitle ?? 'Sistem Evaluasi Otomatis Laporan Praktikum' }}</p>
                         </div>
                     </div>
 
                     <!-- Right: Quick Action, Role Badge, User Dropdown -->
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                         <a href="{{ Route::has('reports.create') ? route('reports.create') : '#' }}"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-600/20 transition">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-600/20 transition whitespace-nowrap">
+                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                             </svg>
-                            <span>Unggah Laporan</span>
+                            <span class="hidden sm:inline">Unggah Laporan</span>
+                            <span class="sm:hidden">Unggah</span>
                         </a>
 
                         <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>

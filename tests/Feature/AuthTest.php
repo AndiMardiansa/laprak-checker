@@ -160,6 +160,24 @@ class AuthTest extends TestCase
         $response->assertRedirect(route('profile.edit'));
 
         $this->assertTrue(Hash::check('newpassword456', $user->fresh()->password));
+        $this->assertFalse(Hash::check('secret123', $user->fresh()->password));
+
+        // Logout lalu pastikan login dengan password lama ditolak dan password baru diterima
+        $this->post('/logout');
+
+        $oldLogin = $this->post('/login', [
+            'email' => 'password@test.local',
+            'password' => 'secret123',
+        ]);
+        $oldLogin->assertSessionHasErrors('email');
+        $this->assertGuest();
+
+        $newLogin = $this->post('/login', [
+            'email' => 'password@test.local',
+            'password' => 'newpassword456',
+        ]);
+        $newLogin->assertRedirect(route('dashboard'));
+        $this->assertAuthenticatedAs($user->fresh());
     }
 
     /**

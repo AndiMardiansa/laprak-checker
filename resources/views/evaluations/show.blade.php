@@ -2,32 +2,32 @@
     <div class="space-y-8">
         <!-- Top Action & Navigation Bar -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <a href="{{ route('dashboard') }}" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition" title="Kembali ke Dashboard">
+            <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <a href="{{ route('dashboard') }}" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition shrink-0" title="Kembali ke Dashboard">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
                 </a>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">{{ $report->original_name }}</h2>
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border {{ $report->status_badge['bg'] }} {{ $report->status_badge['text'] }} {{ $report->status_badge['border'] }}">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight break-all sm:break-words">{{ $report->original_name }}</h2>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border shrink-0 {{ $report->status_badge['bg'] }} {{ $report->status_badge['text'] }} {{ $report->status_badge['border'] }}">
                             <span class="w-1.5 h-1.5 rounded-full {{ $report->status_badge['dot'] }}"></span>
                             {{ $report->status_label }}
                         </span>
                     </div>
-                    <p class="text-xs text-slate-500 mt-0.5">
+                    <p class="text-xs text-slate-500 mt-0.5 break-words">
                         Diperiksa pada {{ $report->created_at->translatedFormat('d F Y, H:i') }} WIB &bull; Diunggah oleh <span class="font-semibold text-slate-700">{{ $report->user->name }}</span>
                     </p>
                 </div>
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
                 <!-- Unduh PDF Asli -->
                 <a href="{{ route('reports.download', $report) }}"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-xs transition">
-                    <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    class="flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-xs transition whitespace-nowrap">
+                    <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span>Unduh PDF Asli</span>
@@ -35,19 +35,19 @@
 
                 <!-- Ekspor Hasil Penilaian PDF -->
                 <a href="{{ Route::has('evaluations.export') ? route('evaluations.export', $report) : '#' }}"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
-                    <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    class="flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition whitespace-nowrap">
+                    <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                     </svg>
                     <span>Ekspor Hasil Penilaian (PDF)</span>
                 </a>
 
                 <!-- Re-Analyze / Evaluasi Ulang -->
-                <form action="{{ route('evaluations.analyze', $report) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin melakukan evaluasi ulang laporan ini dengan Gemini AI?')">
+                <form action="{{ route('evaluations.analyze', $report) }}" method="POST" class="flex-1 sm:flex-initial" onsubmit="return confirm('Apakah Anda yakin ingin melakukan evaluasi ulang laporan ini dengan Gemini AI?')">
                     @csrf
                     <button type="submit"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-600/20 transition">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        class="w-full justify-center inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-600/20 transition whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                         </svg>
                         <span>{{ $report->evaluation ? 'Evaluasi Ulang AI' : 'Mulai Evaluasi AI' }}</span>
@@ -162,7 +162,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     @foreach ($evaluation->details as $detail)
-                        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-xs flex flex-col justify-between">
+                        <div class="min-w-0 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
                             <div>
                                 <!-- Criterion Header -->
                                 <div class="flex items-start justify-between gap-3 mb-3">
@@ -201,7 +201,7 @@
                                                     <span class="inline-block px-1.5 py-0.5 rounded-md bg-indigo-600 text-white font-mono text-[10px] font-bold shrink-0">
                                                         Hal. {{ $ev['page'] ?? '?' }}
                                                     </span>
-                                                    <span class="text-[11px] leading-snug">{{ $ev['detail'] ?? '-' }}</span>
+                                                    <span class="text-[11px] leading-snug min-w-0 break-words">{{ $ev['detail'] ?? '-' }}</span>
                                                 </li>
                                             @endforeach
                                         </ul>

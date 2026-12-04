@@ -40,7 +40,7 @@
         </div>
 
         <!-- Metric KPI Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-{{ $isAdmin ? '5' : '4' }} gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 {{ $isAdmin ? 'xl:grid-cols-5' : 'xl:grid-cols-4' }} gap-4 sm:gap-5">
             <!-- Card 1: Total Laporan -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-indigo-200 transition">
                 <div class="flex items-center justify-between">
@@ -132,8 +132,8 @@
         <!-- Charts Grid (Chart.js) -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Line & Bar Chart: Tren Rata-rata Nilai 6 Bulan -->
-            <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
-                <div class="flex items-center justify-between mb-4">
+            <div class="lg:col-span-2 min-w-0 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div>
                         <h3 class="text-base font-bold text-slate-900">Tren Nilai & Aktivitas Evaluasi</h3>
                         <p class="text-xs text-slate-500">Perkembangan rata-rata skor praktikum 6 bulan terakhir</p>
@@ -148,7 +148,7 @@
             </div>
 
             <!-- Doughnut Chart: Distribusi Kategori Nilai Rubrik -->
-            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="min-w-0 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
                 <div class="flex items-center justify-between mb-4">
                     <div>
                         <h3 class="text-base font-bold text-slate-900">Distribusi Mutu Nilai</h3>
@@ -164,19 +164,65 @@
         <!-- Recent Reports Table & Activity Logs Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Recent Reports Table (2 Cols) -->
-            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-                <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+            <div class="lg:col-span-2 min-w-0 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h3 class="text-base font-bold text-slate-900">Pemeriksaan Terbaru</h3>
                         <p class="text-xs text-slate-500">Dokumen praktikum yang baru saja selesai diproses</p>
                     </div>
                     <a href="{{ Route::has('history.index') ? route('history.index') : (Route::has('reports.index') ? route('reports.index') : '#') }}"
-                        class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition">
+                        class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition shrink-0">
                         Lihat Semua &rarr;
                     </a>
                 </div>
 
-                <div class="overflow-x-auto">
+                <!-- Mobile Card List -->
+                <div class="md:hidden divide-y divide-slate-100 text-xs">
+                    @forelse ($recentReports as $report)
+                        <div class="p-4 space-y-2.5">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-slate-900 truncate">{{ $report->student_name ?? 'Mahasiswa' }}</div>
+                                    <div class="text-[11px] text-slate-400 font-mono truncate">{{ $report->nim ?? '-' }} &bull; {{ $report->original_name }}</div>
+                                </div>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 {{ $report->status_badge['bg'] }} {{ $report->status_badge['text'] }} {{ $report->status_badge['border'] }}">
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $report->status_badge['dot'] }}"></span>
+                                    {{ $report->status_label }}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-3 pt-1">
+                                <div class="min-w-0">
+                                    <span class="font-medium text-slate-700 block truncate">{{ $report->course ?? 'Umum' }}</span>
+                                    @if ($report->evaluation)
+                                        <div class="flex items-center gap-1.5 mt-1">
+                                            <span class="font-extrabold text-sm text-slate-900">{{ $report->evaluation->final_score }}</span>
+                                            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $report->evaluation->category_badge['bg'] }} {{ $report->evaluation->category_badge['text'] }}">
+                                                {{ $report->evaluation->category }}
+                                            </span>
+                                        </div>
+                                    @endif
+                                </div>
+                                @if ($report->evaluation)
+                                    <a href="{{ Route::has('reports.show') ? route('reports.show', $report) : '#' }}"
+                                        class="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition shrink-0">
+                                        <span>Detail</span>
+                                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                @endif
+                            </div>
+                        </div>
+                    @empty
+                        <div class="py-8 text-center text-slate-400 text-xs">
+                            Belum ada data pemeriksaan laporan praktikum.
+                        </div>
+                    @endforelse
+                </div>
+
+                <!-- Desktop & Tablet Table -->
+                <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
                             <tr class="bg-slate-50/80 text-slate-500 font-semibold border-b border-slate-100">

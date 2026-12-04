@@ -239,4 +239,52 @@ class GeminiServiceTest extends TestCase
             @unlink($tmpPdf);
         }
     }
+
+    /**
+     * Uji prompt evaluasi menandai Alat dan Bahan serta Langkah Kerja sebagai opsional pada kriteria Kelengkapan.
+     */
+    public function test_evaluation_prompt_treats_alat_bahan_and_langkah_kerja_as_optional(): void
+    {
+        Config::set('laprak.gemini.api_key', 'test_gemini_key');
+        Config::set('laprak.gemini.max_retries', 1);
+
+        $capturedPrompt = '';
+
+        Http::fake(function ($request) use (&$capturedPrompt) {
+            $data = $request->data();
+            $capturedPrompt = $data['contents'][0]['parts'][1]['text'] ?? '';
+
+            return Http::response([
+                'candidates' => [
+                    [
+                        'content' => [
+                            'parts' => [
+                                [
+                                    'text' => json_encode([
+                                        'student_name' => 'Test',
+                                        'criteria' => [
+                                            ['key' => 'kelengkapan', 'name' => 'Kelengkapan Komponen', 'score' => 5, 'findings' => 'Lengkap', 'evidence' => []],
+                                        ],
+                                    ]),
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ], 200);
+        });
+
+        $tmpPdf = tempnam(sys_get_temp_dir(), 'test_pdf_prompt_');
+        file_put_contents($tmpPdf, "%PDF-1.4 Mock dummy pdf content");
+
+        try {
+            (new GeminiService())->evaluatePdf($tmpPdf);
+        } finally {
+            @unlink($tmpPdf);
+        }
+
+        $this->assertStringContainsString('Alat dan Bahan (OPSIONAL', $capturedPrompt);
+        $this->assertStringContainsString('Langkah Kerja (OPSIONAL', $capturedPrompt);
+        $this->assertStringContainsString('tetap berhak mendapat skor 5', $capturedPrompt);
+    }
 }

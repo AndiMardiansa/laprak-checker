@@ -8,6 +8,7 @@ use App\Models\ActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -54,9 +55,12 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
-        $user->update([
+        $user->forceFill([
             'password' => Hash::make($request->validated('password')),
-        ]);
+            'remember_token' => Str::random(60),
+        ])->save();
+
+        $request->session()->regenerate();
 
         ActivityLog::record(
             $user->id,

@@ -19,8 +19,8 @@
     <!-- Scripts & Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="h-full text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
-    <div class="min-h-full flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+<body class="h-full text-slate-800 antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+    <div class="min-h-full flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
         {{ $slot }}
     </div>
 </body>
