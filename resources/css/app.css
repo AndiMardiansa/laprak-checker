@@ -3,7 +3,410 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ==========================================================================
+   LAPRAK Checker — Neumorphic soft-blue design system
+   Style reference: soft blue-white neumorphism (photo ref). One font
+   (Plus Jakarta Sans), one primary blue, soft inset/outset shadows.
+   All colours flow through the tokens below; no literal colour past
+   the token block. Dark mode is the same system on a deep navy base.
+   ========================================================================== */
+
+:root {
+    /* Primitive tokens */
+    --neu-bg: #e9eef9;
+    --neu-surface: #edf1fb;
+    --neu-surface-2: #e4eaf7;
+    --neu-ink: #0f1e3d;
+    --neu-muted: #5b6b8c;
+    --neu-faint: #8a97b3;
+    --neu-brand: #2563eb;
+    --neu-brand-deep: #1d4ed8;
+    --neu-brand-bright: #4a90f7;
+    --neu-brand-soft: #dbe7fd;
+    --neu-border: rgba(148, 163, 184, 0.28);
+    --neu-shadow-dark: rgba(163, 177, 198, 0.5);
+    --neu-shadow-light: rgba(255, 255, 255, 0.95);
+    --neu-shadow-dark-soft: rgba(163, 177, 198, 0.32);
+    --neu-blob: rgba(96, 140, 255, 0.16);
+
+    /* Semantic tokens */
+    --neu-page: var(--neu-bg);
+    --neu-card: var(--neu-surface);
+    --neu-input-bg: var(--neu-surface-2);
+    --neu-text: var(--neu-ink);
+    --neu-text-muted: var(--neu-muted);
+    --neu-text-faint: var(--neu-faint);
+}
+
+.dark {
+    --neu-bg: #0d1526;
+    --neu-surface: #16223f;
+    --neu-surface-2: #111c33;
+    --neu-ink: #e8eefc;
+    --neu-muted: #9aa9c9;
+    --neu-faint: #64748f;
+    --neu-brand: #4a90f7;
+    --neu-brand-deep: #2563eb;
+    --neu-brand-bright: #6aa5fa;
+    --neu-brand-soft: #1e3a6e;
+    --neu-border: rgba(148, 163, 184, 0.18);
+    --neu-shadow-dark: rgba(2, 6, 23, 0.7);
+    --neu-shadow-light: rgba(130, 152, 210, 0.14);
+    --neu-shadow-dark-soft: rgba(2, 6, 23, 0.45);
+    --neu-blob: rgba(74, 144, 247, 0.14);
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+body {
+    background: var(--neu-page);
+    color: var(--neu-text);
+}
+
+::selection {
+    background: var(--neu-brand);
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--neu-brand);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+}
+
+@layer components {
+    /* Page background */
+    .neu-page {
+        background: var(--neu-page);
+        color: var(--neu-text);
+    }
+
+    /* Raised soft card */
+    .neu-card {
+        background: var(--neu-card);
+        border-radius: 1.5rem;
+        box-shadow:
+            9px 9px 18px var(--neu-shadow-dark),
+            -9px -9px 18px var(--neu-shadow-light);
+    }
+
+    .neu-card-sm {
+        background: var(--neu-card);
+        border-radius: 1.25rem;
+        box-shadow:
+            5px 5px 10px var(--neu-shadow-dark-soft),
+            -5px -5px 10px var(--neu-shadow-light);
+    }
+
+    /* Pressed / inset surface (inputs, tracks, active nav) */
+    .neu-inset {
+        background: var(--neu-input-bg);
+        border-radius: 1rem;
+        box-shadow:
+            inset 6px 6px 12px var(--neu-shadow-dark-soft),
+            inset -6px -6px 12px var(--neu-shadow-light);
+    }
+
+    .neu-inset-pill {
+        background: var(--neu-input-bg);
+        border-radius: 999px;
+        box-shadow:
+            inset 5px 5px 10px var(--neu-shadow-dark-soft),
+            inset -5px -5px 10px var(--neu-shadow-light);
+    }
+
+    /* Pill input */
+    .neu-input {
+        width: 100%;
+        background: var(--neu-input-bg);
+        color: var(--neu-text);
+        border: 0;
+        border-radius: 999px;
+        box-shadow:
+            inset 5px 5px 10px var(--neu-shadow-dark-soft),
+            inset -5px -5px 10px var(--neu-shadow-light);
+    }
+
+    .neu-input::placeholder {
+        color: var(--neu-text-faint);
+    }
+
+    .neu-input:focus {
+        outline: 2px solid var(--neu-brand);
+        outline-offset: 2px;
+    }
+
+    /* Soft rectangular input (selects, textareas, date inputs) */
+    .neu-field {
+        width: 100%;
+        background: var(--neu-input-bg);
+        color: var(--neu-text);
+        border: 0;
+        border-radius: 1rem;
+        box-shadow:
+            inset 4px 4px 8px var(--neu-shadow-dark-soft),
+            inset -4px -4px 8px var(--neu-shadow-light);
+    }
+
+    .neu-field::placeholder {
+        color: var(--neu-text-faint);
+    }
+
+    .neu-field:focus {
+        outline: 2px solid var(--neu-brand);
+        outline-offset: 2px;
+    }
+
+    /* Primary action: glossy blue gradient pill */
+    .neu-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--neu-brand-bright) 0%, var(--neu-brand) 45%, var(--neu-brand-deep) 100%);
+        color: #fff;
+        font-weight: 700;
+        border: 0;
+        border-radius: 999px;
+        box-shadow:
+            0 10px 24px rgba(37, 99, 235, 0.45),
+            inset 0 1px 0 rgba(255, 255, 255, 0.4),
+            inset 0 -2px 6px rgba(0, 0, 0, 0.12);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        cursor: pointer;
+    }
+
+    .neu-btn-primary:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+    }
+
+    .neu-btn-primary:active {
+        transform: translateY(0);
+        box-shadow:
+            0 4px 12px rgba(37, 99, 235, 0.35),
+            inset 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .neu-btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    /* Secondary soft raised button */
+    .neu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: var(--neu-card);
+        color: var(--neu-text);
+        font-weight: 700;
+        border: 0;
+        border-radius: 999px;
+        box-shadow:
+            5px 5px 10px var(--neu-shadow-dark-soft),
+            -5px -5px 10px var(--neu-shadow-light);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        cursor: pointer;
+    }
+
+    .neu-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .neu-btn:active {
+        transform: translateY(0);
+        box-shadow:
+            inset 4px 4px 8px var(--neu-shadow-dark-soft),
+            inset -4px -4px 8px var(--neu-shadow-light);
+    }
+
+    /* Small soft icon button */
+    .neu-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--neu-card);
+        color: var(--neu-text-muted);
+        border: 0;
+        border-radius: 1rem;
+        box-shadow:
+            4px 4px 8px var(--neu-shadow-dark-soft),
+            -4px -4px 8px var(--neu-shadow-light);
+        transition: transform 0.15s ease, color 0.15s ease;
+        cursor: pointer;
+    }
+
+    .neu-icon-btn:hover {
+        color: var(--neu-brand);
+        transform: translateY(-1px);
+    }
+
+    /* Navigation item */
+    .neu-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 0.875rem;
+        border-radius: 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--neu-text-muted);
+        transition: color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .neu-nav-item:hover {
+        color: var(--neu-text);
+        background: var(--neu-card);
+        box-shadow:
+            4px 4px 8px var(--neu-shadow-dark-soft),
+            -4px -4px 8px var(--neu-shadow-light);
+    }
+
+    .neu-nav-item-active {
+        background: var(--neu-input-bg);
+        color: var(--neu-brand);
+        font-weight: 700;
+        box-shadow:
+            inset 4px 4px 8px var(--neu-shadow-dark-soft),
+            inset -4px -4px 8px var(--neu-shadow-light);
+    }
+
+    /* Filter / status pill */
+    .neu-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: var(--neu-card);
+        color: var(--neu-text-muted);
+        box-shadow:
+            4px 4px 8px var(--neu-shadow-dark-soft),
+            -4px -4px 8px var(--neu-shadow-light);
+        transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .neu-pill:hover {
+        transform: translateY(-1px);
+        color: var(--neu-text);
+    }
+
+    .neu-pill-active {
+        background: linear-gradient(135deg, var(--neu-brand-bright) 0%, var(--neu-brand) 55%, var(--neu-brand-deep) 100%);
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Icon tile */
+    .neu-icon-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 1rem;
+        background: var(--neu-card);
+        box-shadow:
+            5px 5px 10px var(--neu-shadow-dark-soft),
+            -5px -5px 10px var(--neu-shadow-light);
+    }
+
+    /* Logo tile (login + sidebar) */
+    .neu-logo-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--neu-card);
+        border-radius: 1.75rem;
+        box-shadow:
+            10px 10px 20px var(--neu-shadow-dark),
+            -10px -10px 20px var(--neu-shadow-light),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    /* Soft divider */
+    .neu-divider {
+        border: 0;
+        height: 1px;
+        background: var(--neu-border);
+    }
+
+    /* Theme-aware divide colour (pair with Tailwind divide-y) */
+    .neu-divide > :not([hidden]) ~ :not([hidden]) {
+        border-color: var(--neu-border);
+    }
+
+    /* Drag & drop active state */
+    .neu-drop-active {
+        border-color: var(--neu-brand) !important;
+        background: var(--neu-brand-soft) !important;
+    }
+
+    /* Soft table header row */
+    .neu-table-head {
+        background: var(--neu-surface-2);
+        color: var(--neu-text-muted);
+    }
+
+    /* Decorative background blob */
+    .neu-blob {
+        position: absolute;
+        border-radius: 999px;
+        background: var(--neu-blob);
+        pointer-events: none;
+    }
+
+    /* Checkbox */
+    .neu-check {
+        accent-color: var(--neu-brand);
+    }
+
+    /* Password visibility toggle */
+    .neu-eye:hover {
+        color: var(--neu-brand);
+    }
+
+    /* Text helpers (theme-aware) */
+    .t-ink {
+        color: var(--neu-text);
+    }
+
+    .t-muted {
+        color: var(--neu-text-muted);
+    }
+
+    .t-faint {
+        color: var(--neu-text-faint);
+    }
+
+    .t-brand {
+        color: var(--neu-brand);
+    }
+
+    .bg-brand-soft {
+        background: var(--neu-brand-soft);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
