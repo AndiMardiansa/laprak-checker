@@ -1,6 +1,8 @@
 # LAPRAK Checker — Neumorphic Redesign (soft blue)
 
-Status: **kode selesai di working copy, BELUM di-deploy, BELUM di-push ke GitHub.** (Putaran 1: commit `6696bb8` sudah live di InfinityFree. Putaran 2 di bawah ini — sidebar + semua halaman — sedang disiapkan untuk push + deploy.)
+Status: **Putaran 2 sudah di-push ke GitHub (commit `2fc0a31`), deploy ke InfinityFree
+MENUNGGU upload zip `laprak-checker-neu-deploy2.zip` (14 file).** Putaran 1 (commit
+`6696bb8`) sudah live di InfinityFree.
 
 Preview untuk Anca: lihat artifact space `preview-redesign-laprak-checker` (login + dashboard + pilih logo).
 
