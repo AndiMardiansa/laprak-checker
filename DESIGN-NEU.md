@@ -175,3 +175,27 @@ paling kuat di ukuran kecil.
     <path d="M41 44l3.5 3.5 7-7" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
 ```
+
+## Putaran 3 — Perbaikan overflow nama file di mobile (18 Des 2026)
+
+Bug (laporan Anca, screenshot iPhone, halaman Unggah Laporan): nama file panjang
+tanpa spasi (mis. `Pert10_060_A_Mardiansa_SData_Selasa_10.00-11.30_Devina.pdf`)
+meluber ke kanan keluar dari kartu dropzone di layar 390px.
+
+Penyebab: kartu file terpilih di `resources/views/reports/create.blade.php` memakai
+`flex flex-col sm:flex-row items-center`; di mobile (arah kolom) `flex-1`/`min-w-0`
+tidak membatasi lebar sumbu silang (horizontal), jadi wadah nama file mengembang
+selebar isi (nama file utuh) dan `truncate` pada `<p>` tidak bisa memotong karena
+induknya sendiri selebar teks.
+
+Perbaikan (`resources/views/reports/create.blade.php`, hanya class tampilan):
+- Kartu file terpilih: tambah `min-w-0 overflow-hidden`.
+- Wadah teks: tambah `w-full max-w-full overflow-hidden` (tetap `flex-1 min-w-0`).
+- Nama file: `truncate` → `break-all line-clamp-2` (nama panjang pecah baris,
+  maksimal 2 baris, tetap di dalam kartu).
+- Tombol hapus (trash): tambah `shrink-0`.
+
+Pemeriksaan tempat lain: nama file di Riwayat (`break-all`, induk `min-w-0`),
+detail evaluasi (`break-all` pada `h2` blok), dashboard (`truncate` di dalam
+`min-w-0` pada baris flex), dan tabel pengguna (`truncate` di dalam `min-w-0`)
+sudah terkungkung dengan benar — tidak diubah.

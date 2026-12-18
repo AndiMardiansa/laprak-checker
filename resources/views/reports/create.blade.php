@@ -124,17 +124,17 @@
                         </div>
 
                         <!-- Selected File State -->
-                        <div x-show="file" x-cloak class="neu-card-sm flex flex-col sm:flex-row items-center gap-4 p-4 w-full max-w-lg z-10" @click.stop>
+                        <div x-show="file" x-cloak class="neu-card-sm flex flex-col sm:flex-row items-center gap-4 p-4 w-full max-w-lg min-w-0 overflow-hidden z-10" @click.stop>
                             <div class="w-12 h-12 rounded-xl text-white flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, var(--neu-brand-bright), var(--neu-brand-deep));">
                                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                 </svg>
                             </div>
-                            <div class="flex-1 min-w-0 text-left">
-                                <p class="text-sm font-bold t-ink truncate" x-text="fileName"></p>
+                            <div class="flex-1 min-w-0 w-full max-w-full overflow-hidden text-left">
+                                <p class="text-sm font-bold t-ink break-all line-clamp-2" x-text="fileName"></p>
                                 <p class="text-xs t-muted" x-text="fileSize"></p>
                             </div>
-                            <button type="button" @click.stop="removeFile()" class="neu-icon-btn p-2 text-rose-500 hover:text-rose-600" title="Hapus Berkas">
+                            <button type="button" @click.stop="removeFile()" class="neu-icon-btn shrink-0 p-2 text-rose-500 hover:text-rose-600" title="Hapus Berkas">
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                 </svg>
