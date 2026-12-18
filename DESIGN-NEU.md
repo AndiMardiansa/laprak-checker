@@ -1,7 +1,8 @@
 # LAPRAK Checker — Neumorphic Redesign (soft blue)
 
-Status: **kode selesai di working copy, BELUM di-deploy, BELUM di-push ke GitHub.**
-Preview untuk Anca: lihat artifact space `preview-laprak-checker-neu` (login + dashboard).
+Status: **kode selesai di working copy, BELUM di-deploy, BELUM di-push ke GitHub.** (Putaran 1: commit `6696bb8` sudah live di InfinityFree. Putaran 2 di bawah ini — sidebar + semua halaman — sedang disiapkan untuk push + deploy.)
+
+Preview untuk Anca: lihat artifact space `preview-redesign-laprak-checker` (login + dashboard + pilih logo).
 
 ## Gaya (dari foto referensi Anca)
 
@@ -45,7 +46,45 @@ Kelas badge/status dinamis dari backend (`status_badge`, `category_badge`,
 - `resources/views/reports/create.blade.php` — panel info, dropzone inset, rubrik.
 
 Tidak diubah: `welcome.blade.php` (halaman default Laravel, aplikasi redirect ke /login),
-`users/*`, `settings/*`, `profile/*`, semua controller/route/model/JS.
+semua controller/route/model/JS.
+
+## Putaran 2 — sidebar + semua halaman (18 Des 2026)
+
+**Kenapa sidebar sempat ketinggalan (dua layout):** aplikasi ini punya DUA layout
+app/auth — `resources/views/layouts/*` (dipakai `@extends`, ternyata TIDAK dipakai
+halaman mana pun) dan `resources/views/components/layouts/*` (dipakai semua halaman
+lewat `<x-dynamic-component :component="'layouts.app'">` / `<x-layouts.app>`).
+Putaran 1 hanya merombak `layouts/*`, jadi sidebar/topbar live tetap desain lama.
+Putaran 2 merombak `components/layouts/*` dengan skin yang sama (struktur dipertahankan:
+slot title/subtitle, route menu, `@if(auth()->user()->isAdmin())`, drawer mobile Alpine),
+plus semua halaman yang belum tersentuh.
+
+File tambahan yang diubah (putaran 2):
+- `resources/views/components/layouts/app.blade.php` — sidebar/topbar neumorphic
+  (logo A, nav `.neu-nav-item`, tombol mode gelap, kartu profil inset). Struktur asli
+  dipertahankan: slot `$title`/`$subtitle`, semua route menu, kondisional admin,
+  drawer mobile (link drawer users/settings tetap `route()` langsung, bukan `Route::has`).
+- `resources/views/components/layouts/auth.blade.php` — dipakai semua halaman auth
+  (`login.blade.php` via `<x-dynamic-component>`): blob lembut + tombol mode gelap,
+  sama seperti `layouts/auth.blade.php`.
+- `resources/views/users/index.blade.php` — filter + tabel neumorphic, pil peran
+  (admin biru brand, dosen biru, asisten emerald).
+- `resources/views/users/create.blade.php`, `resources/views/users/edit.blade.php` —
+  form neumorphic (`.neu-field`, error `.neu-field-error`), tombol pil.
+- `resources/views/settings/index.blade.php` — kartu Gemini, aplikasi, diagnostik
+  server neumorphic.
+- `resources/views/profile/edit.blade.php` — kartu akun + form profil/password neumorphic.
+- `resources/views/evaluations/pdf.blade.php` — template PDF (dompdf, TIDAK pakai
+  class neu/shadow): hanya aksen indigo diganti biru brand (`#1e1b4b→#172554`,
+  `#312e81→#1e40af`, `#4338ca→#2563eb`, `#3730a3→#1d4ed8`, `#f5f3ff→#eff6ff`,
+  `#e0e7ff→#dbeafe`, `#c7d2fe→#bfdbfe`), struktur tidak berubah.
+- `resources/css/app.css` — tambahan kecil: `.neu-field-error` (outline rose untuk
+  input yang gagal validasi; `border-rose-400` tidak bisa tampil di `.neu-field`
+  yang tanpa border).
+
+Setelah putaran 2, TIDAK ada lagi halaman yang memakai desain lama — kecuali
+`welcome.blade.php` (tidak dipakai aplikasi). `resources/views/layouts/*` tetap ada
+dan sudah neumorphic juga (tidak dipakai halaman mana pun, tapi konsisten).
 
 ## Yang sengaja TIDAK ada
 

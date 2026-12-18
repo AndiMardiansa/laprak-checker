@@ -16,14 +16,14 @@
         /* Kop Surat Resmi */
         .header-table {
             width: 100%;
-            border-bottom: 2.5px solid #1e1b4b;
+            border-bottom: 2.5px solid #172554;
             padding-bottom: 8px;
             margin-bottom: 12px;
         }
         .header-title {
             font-size: 15px;
             font-weight: bold;
-            color: #1e1b4b;
+            color: #172554;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -42,7 +42,7 @@
         .section-title {
             font-size: 11px;
             font-weight: bold;
-            color: #312e81;
+            color: #1e40af;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-top: 10px;
@@ -77,8 +77,8 @@
         /* Score Summary Box */
         .score-summary-box {
             width: 100%;
-            border: 1.5px solid #4338ca;
-            background-color: #f5f3ff;
+            border: 1.5px solid #2563eb;
+            background-color: #eff6ff;
             border-radius: 6px;
             margin-bottom: 14px;
             padding: 8px 12px;
@@ -90,7 +90,7 @@
         .score-large {
             font-size: 26px;
             font-weight: bold;
-            color: #312e81;
+            color: #1e40af;
             line-height: 1;
         }
         .category-badge {
@@ -99,7 +99,7 @@
             border-radius: 12px;
             font-weight: bold;
             font-size: 10px;
-            background-color: #312e81;
+            background-color: #1e40af;
             color: #ffffff;
         }
 
@@ -110,14 +110,14 @@
             margin-bottom: 12px;
         }
         .criteria-table th {
-            background-color: #1e1b4b;
+            background-color: #172554;
             color: #ffffff;
             font-size: 9.5px;
             font-weight: bold;
             text-transform: uppercase;
             padding: 6px 8px;
             text-align: left;
-            border: 1px solid #1e1b4b;
+            border: 1px solid #172554;
         }
         .criteria-table td {
             border: 1px solid #cbd5e1;
@@ -132,12 +132,12 @@
             text-align: center;
             font-weight: bold;
             font-size: 12px;
-            color: #1e1b4b;
+            color: #172554;
         }
         .evidence-pill {
             display: inline-block;
-            background-color: #e0e7ff;
-            color: #3730a3;
+            background-color: #dbeafe;
+            color: #1d4ed8;
             font-size: 8.5px;
             font-weight: bold;
             padding: 1px 5px;
@@ -232,20 +232,20 @@
     <div class="score-summary-box">
         <table class="score-box-table">
             <tr>
-                <td style="width: 35%; text-align: center; border-right: 1.5px solid #c7d2fe;">
-                    <div style="font-size: 9px; color: #4338ca; font-weight: bold; text-transform: uppercase;">Nilai Akhir (0 - 100)</div>
+                <td style="width: 35%; text-align: center; border-right: 1.5px solid #bfdbfe;">
+                    <div style="font-size: 9px; color: #2563eb; font-weight: bold; text-transform: uppercase;">Nilai Akhir (0 - 100)</div>
                     <div class="score-large">{{ $evaluation->final_score }}</div>
                     <div style="font-size: 8.5px; color: #6b7280;">Skor Maksimal 100</div>
                 </td>
-                <td style="width: 35%; text-align: center; border-right: 1.5px solid #c7d2fe;">
-                    <div style="font-size: 9px; color: #4338ca; font-weight: bold; text-transform: uppercase;">Total Skor Rubrik</div>
-                    <div style="font-size: 20px; font-weight: bold; color: #1e1b4b; margin-top: 4px;">
+                <td style="width: 35%; text-align: center; border-right: 1.5px solid #bfdbfe;">
+                    <div style="font-size: 9px; color: #2563eb; font-weight: bold; text-transform: uppercase;">Total Skor Rubrik</div>
+                    <div style="font-size: 20px; font-weight: bold; color: #172554; margin-top: 4px;">
                         {{ $evaluation->total_score }} <span style="font-size: 12px; color: #64748b;">/ 20</span>
                     </div>
                     <div style="font-size: 8.5px; color: #6b7280;">Akumulasi 4 Kriteria</div>
                 </td>
                 <td style="width: 30%; text-align: center;">
-                    <div style="font-size: 9px; color: #4338ca; font-weight: bold; text-transform: uppercase; margin-bottom: 5px;">Predikat / Mutu</div>
+                    <div style="font-size: 9px; color: #2563eb; font-weight: bold; text-transform: uppercase; margin-bottom: 5px;">Predikat / Mutu</div>
                     <span class="category-badge">{{ $evaluation->category }}</span>
                     <div style="font-size: 8px; color: #6b7280; margin-top: 5px;">Terstandar Rubrik Resmi</div>
                 </td>
@@ -270,7 +270,7 @@
                 <tr>
                     <td style="text-align: center; font-weight: bold;">{{ $idx + 1 }}</td>
                     <td>
-                        <strong style="color: #1e1b4b;">{{ $detail->criterion_name }}</strong>
+                        <strong style="color: #172554;">{{ $detail->criterion_name }}</strong>
                         <div style="font-size: 8.5px; color: #64748b; margin-top: 2px;">Key: [{{ $detail->criterion_key }}]</div>
                     </td>
                     <td class="score-col">
@@ -334,7 +334,7 @@
             <td>
                 <div>Verifikasi Sistem AI</div>
                 <div style="color: #64748b; font-size: 9px;">Google Gemini Model Engine</div>
-                <div class="sig-space" style="line-height: 50px; color: #4338ca; font-weight: bold; font-family: monospace;">
+                <div class="sig-space" style="line-height: 50px; color: #2563eb; font-weight: bold; font-family: monospace;">
                     [VERIFIED AUTOMATION]
                 </div>
                 <div><strong>LAPRAK Checker System</strong></div>

@@ -167,6 +167,13 @@ body {
         outline-offset: 2px;
     }
 
+    /* Rectangular input in error state (replaces border-rose-400, which
+       cannot show on the borderless .neu-field) */
+    .neu-field-error {
+        outline: 2px solid #f43f5e;
+        outline-offset: 1px;
+    }
+
     /* Primary action: glossy blue gradient pill */
     .neu-btn-primary {
         display: inline-flex;
